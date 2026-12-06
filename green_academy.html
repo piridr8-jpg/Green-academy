@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Academy | ثبت مطالعه</title>
+<style>
+:root{--green:#176b4b;--green2:#23865e;--mint:#e8f5ee;--ink:#18352a;--muted:#718078;--line:#e5eee8;--bg:#f6faf7;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(120deg,#104d38,#23865e);color:white;padding:28px max(22px,calc((100% - 1080px)/2));}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:#ffffff20;display:grid;place-items:center;font-size:25px}.brand h1{font-size:22px;margin:0}.brand p{margin:5px 0 0;color:#d7eee2;font-size:12px}.date{font-size:13px;color:#e0f2e7}
+main{max-width:1080px;margin:26px auto;padding:0 20px 40px}.welcome{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px}.welcome h2{font-size:21px;margin:0 0 7px}.welcome p{margin:0;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px #173d2910}.card h3{margin:0 0 16px;font-size:16px}.timer{text-align:center;background:var(--mint);border-radius:16px;padding:22px 15px}.clock{font-size:52px;font-weight:700;letter-spacing:2px;color:var(--green);direction:ltr}.timer small{color:var(--muted)}.actions{display:flex;justify-content:center;gap:9px;margin-top:16px;flex-wrap:wrap}button{border:0;border-radius:11px;padding:11px 17px;font:inherit;font-size:13px;cursor:pointer;transition:.15s}button:hover{filter:brightness(.96);transform:translateY(-1px)}.primary{background:var(--green);color:white}.soft{background:#eaf4ee;color:var(--green)}.danger{background:#fff0ef;color:#b7473f}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:13px;outline:none}input:focus,select:focus{border-color:var(--green2)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:16px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:23px;color:var(--green);margin-top:9px}.history{margin-top:18px}.history-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.history-head h3{margin:0}.session{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line);gap:10px}.session:last-child{border:0}.session b{font-size:13px}.session small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.duration{color:var(--green);font-weight:bold;font-size:13px;white-space:nowrap}.empty{text-align:center;color:var(--muted);font-size:13px;padding:24px 8px}.hint{font-size:11px;color:var(--muted);line-height:1.8;margin-top:13px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#173d2b;color:white;padding:11px 18px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.date{display:none}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:19px}.welcome{align-items:flex-start;flex-direction:column}.clock{font-size:44px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="logo">🌿</div><div><h1>Green Academy</h1><p>هر روز، یک قدم به هدف نزدیک‌تر شو</p></div></div><div class="date" id="today"></div></div></header>
+<main>
+<section class="welcome"><div><h2>داشبورد مطالعه</h2><p>زمان مطالعه‌ات را ثبت کن و روند پیشرفتت را ببین.</p></div></section>
+<section class="stats">
+ <div class="stat"><span>مطالعه امروز</span><strong id="todayTotal">۰ دقیقه</strong></div>
+ <div class="stat"><span>مجموع مطالعه</span><strong id="allTotal">۰ دقیقه</strong></div>
+ <div class="stat"><span>تعداد جلسه‌ها</span><strong id="count">۰</strong></div>
+</section>
+<div class="grid">
+ <section class="card">
+  <h3>⏱️ تایمر مطالعه</h3>
+  <div class="field"><label for="timerSubject">درس یا موضوع</label><input id="timerSubject" placeholder="مثلاً زیست‌شناسی"></div>
+  <div class="timer"><div class="clock" id="clock">00:00:00</div><small id="timerStatus">برای شروع مطالعه آماده‌ای؟</small>
+   <div class="actions"><button class="primary" id="startBtn">شروع مطالعه</button><button class="soft" id="pauseBtn" disabled>توقف موقت</button><button class="soft" id="resetBtn">از نو</button></div>
+  </div>
+  <p class="hint">با شروع تایمر، زمان مطالعه محاسبه می‌شود. پس از پایان، جلسه را ثبت کن تا به سوابق اضافه شود.</p>
+ </section>
+ <section class="card">
+  <h3>✍️ ثبت دستی زمان مطالعه</h3>
+  <div class="field"><label for="manualSubject">نام درس</label><input id="manualSubject" placeholder="مثلاً ریاضی"></div>
+  <div class="formgrid">
+   <div class="field"><label for="hours">ساعت</label><input id="hours" type="number" min="0" max="24" value="1"></div>
+   <div class="field"><label for="minutes">دقیقه</label><input id="minutes" type="number" min="0" max="59" value="0"></div>
+  </div>
+  <div class="field"><label for="studyDate">تاریخ</label><input id="studyDate" type="date"></div>
+  <button class="primary" id="addManual" style="width:100%">ثبت جلسه</button>
+  <p class="hint">می‌توانی زمان مطالعه‌ای را که قبلاً انجام داده‌ای هم اینجا وارد کنی.</p>
+ </section>
+</div>
+<section class="card history">
+ <div class="history-head"><h3>📚 سوابق مطالعه</h3><button class="soft" id="exportBtn">خروجی CSV</button></div>
+ <div id="sessions"><div class="empty">هنوز جلسه‌ای ثبت نشده است. اولین جلسه‌ات را شروع کن!</div></div>
+</section>
+</main><div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+const today=new Date().toLocaleDateString('en-CA');
+$('today').textContent=new Intl.DateTimeFormat('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());
+$('studyDate').value=today;
+let sessions=[];try{sessions=JSON.parse(localStorage.getItem('greenAcademySessions')||'[]')}catch(e){}
+let running=false,startedAt=0,elapsed=0,interval=null;
+function save(){localStorage.setItem('greenAcademySessions',JSON.stringify(sessions));render()}
+function fmt(sec){let h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':')}
+function current(){return elapsed+(running?Math.floor((Date.now()-startedAt)/1000):0)}
+function tick(){$('clock').textContent=fmt(current())}
+function notify(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+$('startBtn').onclick=()=>{if(running)return;let name=$('timerSubject').value.trim();if(!name){notify('اول نام درس را وارد کن');$('timerSubject').focus();return}running=true;startedAt=Date.now();$('startBtn').disabled=true;$('pauseBtn').disabled=false;$('timerStatus').textContent='در حال ثبت زمان مطالعه…';interval=setInterval(tick,250)};
+$('pauseBtn').onclick=()=>{if(!running)return;elapsed=current();running=false;clearInterval(interval);$('startBtn').disabled=false;$('pauseBtn').disabled=true;$('timerStatus').textContent='مطالعه متوقف شد؛ می‌توانی ادامه بدهی.';tick()};
+$('resetBtn').onclick=()=>{running=false;clearInterval(interval);elapsed=0;$('startBtn').disabled=false;$('pauseBtn').disabled=true;$('timerStatus').textContent='تایمر آماده است';tick()};
+function addSession(subject,seconds,date){if(!subject||seconds<=0)return;sessions.unshift({id:Date.now()+Math.random(),subject,seconds,date});save();notify('جلسه مطالعه ثبت شد 🌱')}
+$('startBtn').addEventListener('contextmenu',e=>e.preventDefault());
+$('resetBtn').insertAdjacentHTML('afterend','<button class="primary" id="saveTimer">ثبت جلسه</button>');
+$('saveTimer').onclick=()=>{let sec=current();if(sec<1){notify('هنوز زمانی ثبت نشده');return}addSession($('timerSubject').value.trim(),sec,today);running=false;clearInterval(interval);elapsed=0;$('startBtn').disabled=false;$('pauseBtn').disabled=true;$('timerStatus').textContent='جلسه ثبت شد؛ خسته نباشی!';tick()};
+$('addManual').onclick=()=>{let h=Number($('hours').value),m=Number($('minutes').value),subject=$('manualSubject').value.trim(),date=$('studyDate').value;if(!subject||!date||h<0||m<0||m>59||h>24||h*60+m<=0){notify('نام درس و زمان معتبر وارد کن');return}addSession(subject,(h*60+m)*60,date);$('manualSubject').value=''};
+function duration(sec){let m=Math.round(sec/60),h=Math.floor(m/60),r=m%60;return h?`${fa(h)} ساعت و ${fa(r)} دقیقه`:`${fa(m)} دقیقه`}
+function render(){let total=sessions.reduce((a,x)=>a+x.seconds,0),daily=sessions.filter(x=>x.date===today).reduce((a,x)=>a+x.seconds,0);$('todayTotal').textContent=duration(daily);$('allTotal').textContent=duration(total);$('count').textContent=fa(sessions.length);$('sessions').innerHTML=sessions.length?sessions.map(x=>`<div class="session"><div><b>${escapeHtml(x.subject)}</b><small>${new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium'}).format(new Date(x.date+'T12:00:00'))}</small></div><span class="duration">${duration(x.seconds)}</span><button class="danger" aria-label="حذف جلسه" onclick="removeSession('${x.id}')">حذف</button></div>`).join(''):'<div class="empty">هنوز جلسه‌ای ثبت نشده است. اولین جلسه‌ات را شروع کن!</div>'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.removeSession=id=>{sessions=sessions.filter(x=>String(x.id)!==String(id));save();notify('جلسه حذف شد')};
+$('exportBtn').onclick=()=>{let rows=[['درس','تاریخ','ثانیه'],...sessions.map(x=>[x.subject,x.date,x.seconds])];let csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='green-academy-study-log.csv';a.click();URL.revokeObjectURL(a.href)};
+render();tick();
+</script>
+</body></html>
