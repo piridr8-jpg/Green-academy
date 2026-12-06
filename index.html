@@ -145,5 +145,40 @@ footer{text-align:center;padding:25px;color:#91a99a;border-top:1px solid #193528
  © گرین آکادمی | Green Academy
 </footer>
 
-</body>
+<section style="padding:30px 6%;max-width:500px;margin:auto">
+  <h2 style="color:#39df8e">ورود به گرین آکادمی</h2>
+  <input id="email" type="email" placeholder="ایمیل"
+    style="width:100%;padding:13px;margin:8px 0">
+  <input id="password" type="password" placeholder="رمز عبور"
+    style="width:100%;padding:13px;margin:8px 0">
+  <button onclick="registerUser()">ثبت‌نام</button>
+  <button onclick="loginUser()">ورود</button>
+  <p id="authMessage"></p>
+</section>
+
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+const supabase = createClient(
+  'https://zyqynkzttwvngeemekho.supabase.co',
+  'کلید Publishable خودت را اینجا وارد کن'
+);
+
+window.registerUser = async () => {
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+  const { error } = await supabase.auth.signUp({email,password});
+  document.getElementById('authMessage').textContent =
+    error ? error.message : 'ثبت‌نام انجام شد؛ ایمیلت را بررسی کن.';
+};
+
+window.loginUser = async () => {
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+  const { error } = await supabase.auth.signInWithPassword({email,password});
+  document.getElementById('authMessage').textContent =
+    error ? error.message : 'ورود انجام شد.';
+};
+</script></body>
 </html>
