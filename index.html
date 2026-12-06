@@ -2,183 +2,227 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>گرین آکادمی | Green Academy</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Tahoma,Arial,sans-serif;
- background:#07110d;
- color:#f1f5f2;
- line-height:1.9
+  margin:0;
+  background:#07110d;
+  color:#f1f5f2;
+  font-family:Tahoma,Arial,sans-serif;
+  line-height:1.9
 }
 header{
- padding:18px 7%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #193528;
- background:#0b1711;
- position:sticky;
- top:0
+  background:#0b1711;
+  padding:16px 6%;
+  border-bottom:1px solid #234330;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap
 }
-.logo{font-size:22px;font-weight:bold;color:#36d889}
-nav a{color:#d8e6dc;text-decoration:none;margin:0 10px;font-size:14px}
+.logo{color:#39df8e;font-size:22px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
 .hero{
- padding:85px 8%;
- text-align:center;
- background:radial-gradient(ellipse at top,#17452d,#07110d 65%)
+  text-align:center;
+  padding:65px 6%;
+  background:radial-gradient(ellipse at top,#17452d,#07110d 70%)
 }
-.hero h1{font-size:38px;margin:0 0 15px}
-.hero h1 span{color:#39df8e}
-.hero p{color:#b4c8ba;max-width:600px;margin:15px auto 28px}
-.btn{
- display:inline-block;
- background:#24c879;
- color:#04140b;
- padding:12px 25px;
- border-radius:10px;
- text-decoration:none;
- font-weight:bold;
- border:0;
- cursor:pointer
-}
-.btn.secondary{background:#152a1e;color:#e5f5e9;border:1px solid #28543b}
-section{padding:55px 8%}
-.section-title{text-align:center;margin-bottom:30px}
-.section-title h2{color:#39df8e}
+h1{font-size:34px}
+.green{color:#39df8e}
+p{color:#b8cbbd}
+section{padding:40px 6%}
 .cards{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:18px
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:16px
 }
 .card{
- background:#101f17;
- border:1px solid #1e3c2b;
- border-radius:16px;
- padding:23px;
+  background:#102018;
+  border:1px solid #254b34;
+  border-radius:14px;
+  padding:20px
 }
-.card h3{color:#42dc91;margin-top:0}
-.card p{color:#b7c8bc;font-size:14px}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.feature{background:#0d1b13;padding:18px;border-radius:12px;border:1px solid #1c3928}
-.feature b{color:#39df8e}
-.cta{text-align:center;background:#102319;border-radius:18px;padding:35px}
-footer{text-align:center;padding:25px;color:#91a99a;border-top:1px solid #193528;font-size:13px}
-@media(max-width:600px){
- .hero h1{font-size:29px}
- header{padding:12px 4%;flex-wrap:wrap;gap:8px}
- nav a{margin:0 5px;font-size:12px}
- section{padding:38px 5%}
+.card h3{color:#39df8e}
+button{
+  background:#24c879;
+  color:#06140b;
+  border:0;
+  border-radius:9px;
+  padding:12px 20px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px
+}
+input{
+  display:block;
+  width:100%;
+  padding:13px;
+  margin:12px 0;
+  border-radius:8px;
+  border:1px solid #31533d;
+  background:#0a1710;
+  color:white;
+  font-size:15px
+}
+.auth{
+  max-width:480px;
+  margin:20px auto;
+  padding:25px;
+  background:#102018;
+  border:1px solid #285039;
+  border-radius:16px
+}
+#authMessage{
+  overflow-wrap:anywhere;
+  font-size:14px
+}
+footer{
+  text-align:center;
+  padding:25px;
+  border-top:1px solid #234330;
+  color:#91a99a
 }
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">🌿 گرین آکادمی</div>
- <nav>
-  <a href="#about">درباره ما</a>
-  <a href="#services">امکانات</a>
-  <a href="#contact">ارتباط</a>
- </nav>
+  <div class="logo">🌿 گرین آکادمی</div>
+  <nav>
+    <a href="#about">درباره ما</a>
+    <a href="#services">امکانات</a>
+    <a href="#login">ورود و ثبت‌نام</a>
+  </nav>
 </header>
 
-<main>
- <div class="hero">
-  <h1>مسیر موفقیتت از <span>اینجا</span> شروع می‌شه</h1>
-  <p>
-   گرین آکادمی؛ فضایی برای برنامه‌ریزی درسی،
-   ارتباط با مشاور و پیگیری پیشرفت تحصیلی.
-  </p>
-  <a class="btn" href="#services">آشنایی با امکانات</a>
-  <a class="btn secondary" href="#contact">ارتباط با ما</a>
- </div>
+<div class="hero">
+  <h1>مسیر موفقیتت از <span class="green">اینجا</span> شروع می‌شه</h1>
+  <p>برنامه‌ریزی درسی، ارتباط با مشاور و پیگیری پیشرفت تحصیلی</p>
+  <a href="#login"><button>ورود به آکادمی</button></a>
+</div>
 
- <section id="about">
-  <div class="section-title">
-   <h2>درباره گرین آکادمی</h2>
-   <p>با برنامه‌ریزی درست، هر روز یک قدم به هدفت نزدیک‌تر شو.</p>
-  </div>
+<section id="about">
+  <h2 class="green">درباره گرین آکادمی</h2>
+  <p>فضایی برای مدیریت بهتر مسیر تحصیلی و رسیدن به اهداف آموزشی.</p>
+</section>
+
+<section id="services">
+  <h2 class="green">امکانات آکادمی</h2>
   <div class="cards">
-   <div class="card">
-    <h3>🎯 هدف‌گذاری</h3>
-    <p>برای مسیر تحصیلی خودت هدف‌های روشن و قابل پیگیری تعیین کن.</p>
-   </div>
-   <div class="card">
-    <h3>📚 برنامه‌ریزی</h3>
-    <p>برنامه مطالعاتی منظم داشته باش و روند اجرای آن را بررسی کن.</p>
-   </div>
-   <div class="card">
-    <h3>📈 پیشرفت</h3>
-    <p>گزارش مطالعه و نتایج آزمون‌هایت را دنبال کن.</p>
-   </div>
+    <div class="card">
+      <h3>📅 برنامه مطالعاتی</h3>
+      <p>برنامه‌ریزی روزانه و هفتگی</p>
+    </div>
+    <div class="card">
+      <h3>⏱️ گزارش مطالعه</h3>
+      <p>پیگیری ساعت مطالعه و تعداد تست‌ها</p>
+    </div>
+    <div class="card">
+      <h3>📊 تحلیل آزمون</h3>
+      <p>بررسی نتایج و روند پیشرفت</p>
+    </div>
+    <div class="card">
+      <h3>💬 ارتباط با مشاور</h3>
+      <p>ارتباط با مشاور تحصیلی</p>
+    </div>
   </div>
- </section>
+</section>
 
- <section id="services">
-  <div class="section-title">
-   <h2>امکانات آکادمی</h2>
-   <p>همه ابزارهای موردنیاز برای مدیریت مسیر درس خواندن</p>
+<section id="login">
+  <div class="auth">
+    <h2 class="green">ورود به گرین آکادمی</h2>
+    <input id="email" type="email" placeholder="ایمیل انگلیسی" autocomplete="email">
+    <input id="password" type="password" placeholder="رمز عبور" autocomplete="current-password">
+    <button id="registerButton" type="button">ثبت‌نام</button>
+    <button id="loginButton" type="button">ورود</button>
+    <p id="authMessage">برای ورود یا ثبت‌نام اطلاعاتت رو وارد کن.</p>
   </div>
-  <div class="features">
-   <div class="feature">📅 <b>برنامه هفتگی</b><p>مشاهده برنامه مطالعاتی</p></div>
-   <div class="feature">⏱️ <b>گزارش مطالعه</b><p>ثبت ساعت مطالعه روزانه</p></div>
-   <div class="feature">📝 <b>آزمون‌ها</b><p>ثبت و بررسی نتایج آزمون</p></div>
-   <div class="feature">💬 <b>ارتباط با مشاور</b><p>پیگیری و گفت‌وگو با مشاور</p></div>
-   <div class="feature">🏆 <b>جدول پیشرفت</b><p>مشاهده روند پیشرفت هفتگی</p></div>
-   <div class="feature">🔔 <b>اعلان‌ها</b><p>پیگیری اطلاعیه‌های آموزشی</p></div>
-  </div>
- </section>
-
- <section id="contact">
-  <div class="cta">
-   <h2>آماده‌ای مسیرت رو شروع کنی؟</h2>
-   <p>به‌زودی امکانات پنل دانش‌آموز و مشاور در دسترس قرار می‌گیرند.</p>
-   <a class="btn" href="mailto:piridr8@gmail.com">ارتباط با آکادمی</a>
-  </div>
- </section>
-</main>
+</section>
 
 <footer>
- © گرین آکادمی | Green Academy
+  © Green Academy | گرین آکادمی
 </footer>
-
-<section style="padding:30px 6%;max-width:500px;margin:auto">
-  <h2 style="color:#39df8e">ورود به گرین آکادمی</h2>
-  <input id="email" type="email" placeholder="ایمیل"
-    style="width:100%;padding:13px;margin:8px 0">
-  <input id="password" type="password" placeholder="رمز عبور"
-    style="width:100%;padding:13px;margin:8px 0">
-  <button onclick="registerUser()">ثبت‌نام</button>
-  <button onclick="loginUser()">ورود</button>
-  <p id="authMessage"></p>
-</section>
 
 <script type="module">
 import { createClient } from
-'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 const supabase = createClient(
   'https://zyqynkzttwvngeemekho.supabase.co',
   'sb_publishable_8islvat6l51frlAZ-7JnZw_dDcYcd7u'
 );
 
-window.registerUser = async () => {
-  const email = document.getElementById('email').value;
-  const password = document.getElementById('password').value;
-  const { error } = await supabase.auth.signUp({email,password});
-  document.getElementById('authMessage').textContent =
-    error ? error.message : 'ثبت‌نام انجام شد؛ ایمیلت را بررسی کن.';
-};
+const emailInput = document.getElementById('email');
+const passwordInput = document.getElementById('password');
+const message = document.getElementById('authMessage');
 
-window.loginUser = async () => {
-  const email = document.getElementById('email').value;
-  const password = document.getElementById('password').value;
-  const { error } = await supabase.auth.signInWithPassword({email,password});
-  document.getElementById('authMessage').textContent =
-    error ? error.message : 'ورود انجام شد.';
-};
-</script></body>
+function showMessage(text) {
+  message.textContent = text;
+}
+
+function getCredentials() {
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  if (!email || !password) {
+    showMessage('ایمیل و رمز عبور را وارد کن.');
+    return null;
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showMessage('فرمت ایمیل صحیح نیست.');
+    return null;
+  }
+
+  if (password.length < 6) {
+    showMessage('رمز عبور باید حداقل ۶ کاراکتر باشد.');
+    return null;
+  }
+
+  return { email, password };
+}
+
+document.getElementById('registerButton').addEventListener('click', async () => {
+  const credentials = getCredentials();
+  if (!credentials) return;
+
+  showMessage('در حال ثبت‌نام...');
+
+  try {
+    const { data, error } = await supabase.auth.signUp(credentials);
+
+    if (error) throw error;
+
+    if (data.session) {
+      showMessage('ثبت‌نام موفق بود. حساب شما منتظر تأیید مدیر است.');
+    } else {
+      showMessage('ثبت‌نام انجام شد. ایمیلت را برای تأیید بررسی کن.');
+    }
+  } catch (error) {
+    showMessage('خطا در ثبت‌نام: ' + error.message);
+  }
+});
+
+document.getElementById('loginButton').addEventListener('click', async () => {
+  const credentials = getCredentials();
+  if (!credentials) return;
+
+  showMessage('در حال ورود...');
+
+  try {
+    const { data, error } =
+      await supabase.auth.signInWithPassword(credentials);
+
+    if (error) throw error;
+
+    showMessage('ورود موفق بود. شناسه حساب: ' + data.user.id);
+  } catch (error) {
+    showMessage('خطا در ورود: ' + error.message);
+  }
+});
+</script>
+
+</body>
 </html>
